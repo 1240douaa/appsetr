@@ -1,0 +1,38 @@
+import React from 'react';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+import { COLORS } from '../constants/theme';
+
+import PlanningScreen from '../screens/superviseur/PlanningScreen';
+import PermutationScreen from '../screens/superviseur/PermutationScreen';
+import StatistiquesScreen from '../screens/superviseur/StatistiquesScreen';
+import ProfilScreen from '../screens/conducteur/ProfilScreen';
+
+const Tab = createBottomTabNavigator();
+
+export default function SuperviseurNavigator() {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+          if (route.name === 'Planning') iconName = focused ? 'calendar' : 'calendar-outline';
+          else if (route.name === 'Permutations') iconName = focused ? 'swap-horizontal' : 'swap-horizontal-outline';
+          else if (route.name === 'Statistiques') iconName = focused ? 'stats-chart' : 'stats-chart-outline';
+          else if (route.name === 'Profil') iconName = focused ? 'person' : 'person-outline';
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
+        tabBarActiveTintColor: COLORS.primary,
+        tabBarInactiveTintColor: COLORS.gray,
+        headerStyle: { backgroundColor: COLORS.primary },
+        headerTintColor: COLORS.white,
+        headerTitleStyle: { fontWeight: 'bold' },
+      })}
+    >
+      <Tab.Screen name="Planning" component={PlanningScreen} />
+      <Tab.Screen name="Permutations" component={PermutationScreen} />
+      <Tab.Screen name="Statistiques" component={StatistiquesScreen} />
+      <Tab.Screen name="Profil" component={ProfilScreen} />
+    </Tab.Navigator>
+  );
+}
